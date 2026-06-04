@@ -1,0 +1,253 @@
+/* Blue theme layer on top of Bootstrap.
+   Bootstrap's default --bs-primary is blue (#0d6efd); we lean into it. */
+:root {
+  --bs-primary: #0d6efd;
+  --bs-primary-rgb: 13, 110, 253;
+  --sidebar-bg: linear-gradient(180deg, #0b5ed7 0%, #0a4bb0 60%, #08367d 100%);
+  --app-bg: #eef3fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--app-bg);
+  color: #1f2733;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Make every card a touch softer than Bootstrap default */
+.card {
+  border: 1px solid #e3e9f2;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+/* ---------- App shell ---------- */
+.shell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+.sidebar {
+  background: var(--sidebar-bg);
+  color: #e9f1ff;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.content {
+  padding: 28px 32px;
+  max-width: 1120px;
+  width: 100%;
+}
+
+/* Sidebar brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 18px;
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--bs-primary);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+.brand-title {
+  font-weight: 700;
+  font-size: 15px;
+}
+.brand-sub {
+  font-size: 11px;
+  color: #c8dbff;
+}
+
+/* Sidebar nav */
+.nav-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.nav-side a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #dbe7ff;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+}
+.nav-side a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.nav-side a.router-link-active {
+  background: #fff;
+  color: var(--bs-primary);
+}
+.nav-ico {
+  width: 18px;
+  text-align: center;
+}
+
+.side-foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffd43b;
+  color: #5c4400;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Stat cards ---------- */
+.stat-val {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+}
+.stat-label {
+  color: #6b7280;
+  font-weight: 600;
+}
+.stat-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  border-radius: 6px 0 0 6px;
+}
+
+/* ---------- Auth screen ---------- */
+.auth-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(1200px 600px at 70% -10%, #d6e6ff 0%, var(--app-bg) 55%);
+}
+.logo-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--bs-primary);
+  color: #fff;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+}
+
+@media (max-width: 720px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: relative;
+    height: auto;
+  }
+  .content {
+    padding: 18px;
+  }
+}
+
+/* ===================================================================
+   Super animations
+   Page route transitions + modal pop-ins. All motion is gated behind
+   prefers-reduced-motion so the enter/leave state classes (which set
+   opacity/transform) only apply when the user is OK with animation —
+   otherwise everything appears instantly with no jump.
+   =================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Top-level fade: login <-> app shell ---- */
+  .fade-enter-active {
+    transition: opacity 0.4s ease;
+  }
+  .fade-leave-active {
+    transition: opacity 0.22s ease;
+  }
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
+  }
+
+  /* ---- Page transitions inside the shell ---- */
+  .page-enter-active {
+    transition:
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .page-leave-active {
+    transition:
+      opacity 0.22s ease,
+      transform 0.22s ease;
+  }
+  .page-enter-from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  .page-leave-to {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.99);
+  }
+
+  /* ---- Modal backdrop fade ---- */
+  .modal-fade-enter-active,
+  .modal-fade-leave-active {
+    transition: opacity 0.3s ease;
+  }
+  .modal-fade-enter-from,
+  .modal-fade-leave-to {
+    opacity: 0;
+  }
+
+  /* ---- Modal dialog pop (springy overshoot on enter) ---- */
+  .modal-pop-enter-active {
+    transition:
+      opacity 0.35s ease,
+      transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .modal-pop-leave-active {
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+  .modal-pop-enter-from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.92);
+  }
+  .modal-pop-leave-to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
